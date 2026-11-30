@@ -1,13 +1,169 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>distribucionesdanielsur</title>
+
+    <!-- ============ TÍTULO Y DESCRIPCIÓN (máx. ~60 / ~155 caracteres) ============ -->
+    <title>Distribuciones DanielSur | Bebidas en Humilladero, Málaga</title>
+    <meta
+      name="description"
+      content="Distribuidor oficial de Cruzcampo y Coca-Cola en Humilladero (Málaga). Venta de todo tipo de bebidas para hostelería y particulares en la comarca: Fuente de Piedra, Mollina, Alameda..."
+    />
+    <meta
+      name="keywords"
+      content="distribuidor de bebidas Humilladero, distribuciones DanielSur, distribuidor Cruzcampo Málaga, distribuidor Coca-Cola Málaga, bebidas hostelería Antequera, bebidas Fuente de Piedra, bebidas Mollina, bebidas Alameda, distribuidora de bebidas comarca de Antequera, bebidas, hosteleria"
+    />
+    <meta name="author" content="Distribuciones DanielSur" />
+
+    <!-- ============ INDEXACIÓN ============ -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <!-- TODO: sustituir por el dominio real (con o sin www, pero coherente en todo el archivo) -->
+    <link rel="canonical" href="https://www.distribucionesdanielsur.es/" />
+    <link rel="alternate" hreflang="es-ES" href="https://www.distribucionesdanielsur.es/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.distribucionesdanielsur.es/" />
+
+    <!-- ============ SEO LOCAL (geolocalización) ============ -->
+    <meta name="geo.region" content="ES-MA" />
+    <meta name="geo.placename" content="Humilladero" />
+    <meta name="geo.position" content="37.1056;-4.6906" />
+    <meta name="ICBM" content="37.1056, -4.6906" />
+
+    <!-- ============ ICONOS Y NAVEGADOR ============ -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="format-detection" content="telephone=yes" />
+
+    <!-- ============ OPEN GRAPH (Facebook, WhatsApp, LinkedIn) ============ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Distribuciones DanielSur" />
+    <meta property="og:title" content="Distribuciones DanielSur | Bebidas en Humilladero, Málaga" />
+    <meta
+      property="og:description"
+      content="Distribuidor oficial de Cruzcampo y Coca-Cola. Todo tipo de bebidas para hostelería y particulares en Humilladero y comarca."
+    />
+    <meta property="og:url" content="https://www.distribucionesdanielsur.es/" />
+    <!-- TODO: imagen 1200x630 px en /public -->
+    <meta property="og:image" content="https://www.distribucionesdanielsur.es/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Distribuciones DanielSur, distribuidora de bebidas en Humilladero (Málaga)" />
+
+    <!-- ============ TWITTER / X ============ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Distribuciones DanielSur | Bebidas en Humilladero, Málaga" />
+    <meta
+      name="twitter:description"
+      content="Distribuidor oficial de Cruzcampo y Coca-Cola. Bebidas para hostelería y particulares en la comarca."
+    />
+    <meta name="twitter:image" content="https://www.distribucionesdanielsur.es/og-image.jpg" />
+
+    <!-- ============ RENDIMIENTO ============ -->
+    <!-- Descomentar solo si se usan Google Fonts -->
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" /> -->
+    <!-- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> -->
+
+    <!-- ============ DATOS ESTRUCTURADOS (JSON-LD) ============ -->
+    <!-- Negocio local: clave para aparecer en Google Maps y búsquedas "cerca de mí" -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["Store", "LocalBusiness"],
+        "@id": "https://www.distribucionesdanielsur.es/#negocio",
+        "name": "Distribuciones DanielSur",
+        "alternateName": "DanielSur",
+        "description": "Distribuidora oficial de Cruzcampo y Coca-Cola en Humilladero (Málaga). Venta de todo tipo de bebidas para hostelería y particulares en la comarca de Antequera.",
+        "url": "https://www.distribucionesdanielsur.es/",
+        "logo": "https://www.distribucionesdanielsur.es/logo.png",
+        "image": "https://www.distribucionesdanielsur.es/og-image.jpg",
+        "telephone": "+34685167679",
+        "email": "distribucionesdanielsur@gmail.com",
+        "priceRange": "€€",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C. Convento, 29",
+          "addressLocality": "Humilladero",
+          "addressRegion": "Málaga",
+          "postalCode": "29531",
+          "addressCountry": "ES"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 37.1148123,
+          "longitude": -4.696867
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Humilladero" },
+          { "@type": "City", "name": "Fuente de Piedra" },
+          { "@type": "City", "name": "Mollina" },
+          { "@type": "City", "name": "Alameda" },
+          { "@type": "City", "name": "Antequera" },
+          { "@type": "AdministrativeArea", "name": "Comarca de Antequera" }
+        ],
+        "knowsAbout": ["Distribución de bebidas", "Cerveza", "Refrescos", "Vinos", "Hostelería"],
+        "brand": [
+          { "@type": "Brand", "name": "Cruzcampo" },
+          { "@type": "Brand", "name": "Coca-Cola" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "18:00"
+          }
+        ],
+      }
+    </script>
+
+    <!-- Sitio web -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.distribucionesdanielsur.es/#website",
+        "url": "https://www.distribucionesdanielsur.es/",
+        "name": "Distribuciones DanielSur",
+        "inLanguage": "es-ES",
+        "publisher": { "@id": "https://www.distribucionesdanielsur.es/#negocio" }
+      }
+    </script>
+
+    <!-- Migas de pan (ampliar cuando haya más páginas) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://www.distribucionesdanielsur.es/"
+          }
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <div id="root"></div>
+
+    <!-- Contenido de respaldo para buscadores y usuarios sin JavaScript (la SPA lo sustituye al cargar) -->
+    <noscript>
+      <h1>Distribuciones DanielSur: distribuidora de bebidas en Humilladero, Málaga</h1>
+      <p>
+        Distribuidor oficial de Cruzcampo y Coca-Cola. Vendemos todo tipo de bebidas para bares,
+        restaurantes, eventos y particulares en Humilladero (29531) y en toda la comarca: Fuente de
+        Piedra, Mollina, Alameda y alrededores.
+      </p>
+      <p>Necesitas activar JavaScript para ver la web completa.</p>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
