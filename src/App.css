@@ -1,0 +1,803 @@
+@font-face {
+  font-family: 'texto';
+  src: url(./assets/fonts/FamiljenGrotesk-Variable.ttf);
+}
+
+section.home {
+  height: 100vh;
+  width: 100%;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url(./assets/images/almacen.png);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 10rem;
+  box-sizing: border-box;
+  flex-direction: column;
+  position: relative;
+}
+
+section.home > h1 {
+  font-size: 8rem;
+  text-align: center;
+  line-height: .7;
+  text-transform: uppercase;
+  width: 80%;
+}
+
+section.home > h1 span, section.servicios h3 span, section.porqueNosotros h3 span {
+  color: #6F8CFF;
+}
+
+section.home > p {
+  text-align: center;
+  width: 80%
+}
+
+section.home > p.parrafo-movil-home {
+  display: none;
+}
+
+section.home > p, section.catalogo .div-catalogo p, section.servicios p, section.porqueNosotros p, section.contacto p {
+  font-size: 1.2rem;
+  font-family: 'texto';
+}
+
+section.home > footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+section.home > footer a {
+  text-decoration: none;
+  font-family: 'texto';
+  color: #E8EEF0;
+  border: 2px solid #E8EEF070;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+}
+
+section.home > footer a.btn-presupuesto {
+  border-color: transparent;
+  background-color: #6F8CFF;
+}
+
+header.header-principal {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 7rem;
+  box-sizing: border-box;
+  z-index: 999999;
+  background-color: transparent;
+  transition: background-color .3s ease, padding .3s ease, backdrop-filter .3s ease;
+}
+
+/* Fondo oscuro al hacer scroll */
+header.header-principal.scrolled {
+  background-color: rgba(10, 16, 20, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 1rem 7rem; /* opcional: header más compacto */
+  box-sizing: border-box;
+}
+
+header.header-principal > a {
+  width: 100px;
+  transition: all .2s ease-in-out;
+  z-index: 9999;
+}
+
+header.header-principal a img {
+  width: 100%;
+}
+
+header.header-principal nav.nav-principal {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 3rem;
+  font-size: 1.2rem;
+}
+
+header.header-principal nav.nav-principal a {
+  text-decoration: none;
+  color: #E8EEF0;
+  transition: all .2s ease-in-out;
+}
+
+header.header-principal nav.nav-principal a.contacto {
+  padding: .6rem 1.5rem;
+  background-color: #6F8CFF;
+  border-radius: 50px;
+}
+
+
+
+/* ---------- Banda de marcas ---------- */
+
+.banda-marcas {
+  overflow: hidden;
+  width: 100%;
+  /* Difuminado en los bordes (opcional) */
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.banda-pista {
+  --gap: 10rem;
+  --copias: 3; /* debe coincidir con las copias del componente */
+
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap); /* el gap "que falta" tras el último logo */
+  width: max-content;
+  animation: girar 25s linear infinite;
+  will-change: transform;
+}
+
+/* Pausa al pasar el ratón por la banda */
+.banda-marcas:hover .banda-pista {
+  animation-play-state: paused;
+}
+
+.banda-logo {
+  height: 100px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.banda-logo.cocacola {
+  height: 80px;
+}
+
+.banda-logo.cruzcampo {
+  height: 110px;
+}
+
+.banda-logo.amstel {
+  height: 120px;
+}
+
+@keyframes girar {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% / var(--copias))); }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .banda-pista { animation: none; }
+}
+
+/* ---------- Catálogo ---------- */
+
+section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
+  padding: 7rem 5rem;
+  box-sizing: border-box; 
+}
+
+section.catalogo .marcas > p{
+  margin-bottom: 3rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+section.servicios p, section.porqueNosotros p{
+  font-size: 1.2rem;
+}
+
+section.catalogo .div-catalogo {
+  margin-top:7rem;
+}
+
+section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+  font-size: 5rem;
+  text-transform: uppercase;
+  line-height: .75;
+  margin-bottom: 2rem;
+}
+
+section.catalogo .div-catalogo h2 span, section.servicios h2 span, section.porqueNosotros h2 span,  section.contacto h2 span {
+  color: #6F8CFF;
+}
+
+section.catalogo ul.grid-bebidas {
+  list-style: none;
+}
+
+
+.card-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+
+  /* Canto y sombra del vidrio */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.card-home h4, .card-home p {
+  margin: 0;
+}
+
+.contenedor-icono {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+
+  /* Canto y sombra del vidrio */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-home svg, .contenedor-texto p {
+  color: #6F8CFF;
+}
+
+#card-distribuidor-oficial {
+  position: absolute;
+  top: calc(50% - 120px);
+  right: calc(50% - 700px);
+}
+
+
+#card-entrega-oficial {
+  position: absolute;
+  top: calc(50% - 25px);
+  left: calc(50% - 740px);
+}
+
+#card-clientes-oficial {
+  position: absolute;
+  top: calc(50% - 240px);
+  left: calc(50% - 210px);
+}
+
+ul.grid-bebidas {
+  margin-top: 3rem;
+  padding: 0;
+}
+
+ul.grid-bebidas > li h3 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+section.catalogo ul.grid-bebidas > li > p {
+  font-size: 1rem;
+  margin-top: .5rem;
+  color: #c6cbcc;
+}
+
+ul.grid-bebidas > li h3 span {
+  color: #6F8CFF;
+}
+
+ul.grid-bebidas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, minmax(400px, 1fr));
+  grid-template-areas: "cervezas cervezas cervezas refrescos refrescos refrescos"
+              "aguas aguas vinos vinos zumos zumos";
+  gap: 2rem;
+  width: 100%;
+}
+
+ul.grid-bebidas > li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+  border-radius: 20px;
+  box-sizing: border-box;
+  padding: 1rem 1.2rem;
+  border: 1px solid #2d3f47;
+  position: relative;      /* referencia para el ::before */
+  overflow: hidden;        /* recorta la imagen al hacer zoom */
+  isolation: isolate;      /* crea contexto de apilamiento propio */
+}
+
+/* Capa de fondo (imagen + degradado) que se escala en el hover */
+ul.grid-bebidas > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;             /* detrás del contenido del li */
+  background:
+    linear-gradient(to top, rgba(10, 16, 20, 0.9), rgba(10, 16, 20, 0)),
+    var(--img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform .3s ease-in-out;
+}
+
+ul.grid-bebidas > li:hover::before {
+  transform: scale(1.07);
+}
+
+/* Cada tarjeta solo define su imagen y su grid-area */
+ul.grid-bebidas .cervezas      { grid-area: cervezas; --img: url("./assets/images/cervezas.png"); }
+ul.grid-bebidas .refrescos     { grid-area: refrescos; --img: url("./assets/images/refrescos.webp"); }
+ul.grid-bebidas .agua          { grid-area: aguas;    --img: url("./assets/images/agua.png"); }
+ul.grid-bebidas .vinos-licores { grid-area: vinos;    --img: url("./assets/images/vino.png"); }
+ul.grid-bebidas .otros         { grid-area: zumos;    --img: url("./assets/images/zumo.jpg"); }
+
+ul.lista-servicios {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin-top: 4rem;
+  width: 100%;
+  align-items: stretch; /* es el valor por defecto, puedes omitirlo */
+}
+
+ul.lista-servicios li {
+  box-sizing: border-box;
+  border-left: 4px solid #6F8CFF;
+  padding: 1rem;
+  flex: 1; /* reparte el ancho a partes iguales */
+  transition: all ease-in-out .3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+ul.lista-servicios:hover li:not(:hover) {
+  opacity: .4;
+}
+
+ul.lista-servicios li h3, ul.lista-porqueNosotros li h3 {
+  margin: 0;
+  font-size: 2rem;
+  text-transform: uppercase;
+  line-height: .9;
+}
+
+ul.lista-servicios li p{
+  font-size: 1rem;
+  margin-top: .7rem;
+  color: #c6cbcc;
+}
+
+ul.lista-porqueNosotros li p {
+  font-size: 1rem;
+  margin-top: .5rem;
+  color: #c6cbcc;
+}
+
+section.porqueNosotros ul.lista-porqueNosotros {
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+  margin-top: 3rem;
+}
+
+section.porqueNosotros ul.lista-porqueNosotros li svg {
+  margin-bottom: .5rem;
+  color: #6F8CFF;
+}
+
+ul.lista-porqueNosotros li {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+
+  /* Canto y sombra del vidrio */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  width: 100%;
+  transition: all .3s ease-in-out;
+}
+
+ul.lista-porqueNosotros li:hover {
+  transform: translateY(-20px);
+  border-color: #6F8CFF;
+}
+
+
+ul.lista-porqueNosotros li h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  line-height: .9;
+}
+
+section.contacto .contenedor-contacto {
+background: linear-gradient(
+  135deg,
+  rgba(111, 140, 255, 0.55) 0%,
+  rgba(111, 140, 255, 0.28) 50%,
+  rgba(111, 140, 255, 0.12) 100%
+);
+
+  /* Borde fino que simula el canto del cristal */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 32px;
+
+  /* Desenfoque del contenido que quede detrás (-webkit- para Safari) */
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+
+  /* Sombra suave + brillo interior en el borde superior */
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    padding: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    box-sizing: border-box;
+    gap: 6rem;
+}
+
+section.contacto .contenedor-contacto > div {
+  width: 100%;
+}
+
+section.contacto .contenedor-contacto h2 {
+  line-height: 1;
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  flex-direction: column;
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp ul {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 1rem;
+} 
+
+section.contacto .contenedor-contacto > div.telf-whatsapp ul li {
+  width: 100%;
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp a {
+  font-family: 'texto';
+  text-decoration: none;
+  color: #E8EEF0;
+  font-size: 1.5rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: .8rem 1.5rem;
+  border-radius: 50px;
+  box-sizing: border-box;
+  gap: .3rem;
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp li:first-child a { 
+  background-color: #6F8CFF;
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp li:last-child a { 
+  border: 1px solid #ffffff20;
+}
+
+
+section.contacto .contenedor-contacto > div.telf-whatsapp a.whatsapp-contacto {
+  background-color: #36BBA7;
+}
+
+footer.footer-principal {
+  border-top: 1px solid #ffffff20;
+  padding: 3rem 5rem;
+}
+
+footer.footer-principal .contenido-principal-footer, footer.footer-principal .copyright-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+
+footer.footer-principal .copyright-footer{
+  margin-top: 3rem;
+  color: #ffffff60;
+}
+
+footer.footer-principal .contenido-principal-footer a.logo {
+  width: 110px;
+  transition: all .2s ease-in-out;
+}
+
+footer.footer-principal .contenido-principal-footer a img{
+  width: 100%;
+}
+
+footer.footer-principal .contenido-principal-footer .contactos-footer {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+footer.footer-principal .contenido-principal-footer .contactos-footer a {
+  font-family: 'texto';
+  text-decoration: none;
+  color: #E8EEF0;
+  font-size: 1.2rem;
+  transition: all .3 ease-in-out;
+  
+}
+
+footer.footer-principal .contenido-principal-footer .contactos-footer a:hover {
+  color: #6F8CFF;
+}
+
+/* HOVERS */
+
+section.home .btn-presupuesto, section.home .btn-catalogo, section.contacto .contenedor-contacto > div.telf-whatsapp li:first-child a, section.contacto .contenedor-contacto > div.telf-whatsapp li:last-child a,section.contacto .contenedor-contacto > div.telf-whatsapp a.whatsapp-contacto {
+  transition: all ease-in-out .2s;
+}
+
+section.home .btn-catalogo:hover, section.contacto .contenedor-contacto > div.telf-whatsapp li:last-child a:hover {
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #6F8CFF;
+}
+
+section.home .btn-presupuesto:hover, section.contacto .contenedor-contacto > div.telf-whatsapp li:first-child a:hover{
+  transform: scale(1.05);
+  background-color: #8AA2FF; /* azul un poco más claro */
+ 
+}
+
+section.contacto .contenedor-contacto > div.telf-whatsapp a.whatsapp-contacto:hover{
+    transform: scale(1.05);
+    background-color: #54d1be; /* azul un poco más claro */
+}
+
+header .logo:hover, footer .logo:hover {
+  transform: scale(1.07);
+}
+
+header.header-principal nav a:not(.contacto):hover {
+  color: #6F8CFF;
+}
+
+
+header.header-principal nav a.contacto:hover {
+  transform: scale(1.05);
+  background-color: #8AA2FF; /* azul un poco más claro */
+}
+
+
+/**
+ * .btn-burger: botón hamburguesa (<button>).
+ * Sin fondo ni borde: solo las barras. 44px es el área táctil mínima recomendada.
+ * El estado abierto/cerrado lo marca aria-expanded (en React: aria-expanded={open}).
+ */
+.btn-burger{
+  --acc:#6b86ff;   /* azul de marca */
+  position:relative;
+  display:none;
+  width:44px;
+  height:44px;
+  padding:0;               /* reset del <button> */
+  border:0;                /* reset del <button> */
+  background:none;         /* reset del <button> */
+  appearance:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  z-index: 9999;
+}
+
+/**
+ * Barras (dos <i>), ancladas a la derecha.
+ * Cerrado: la de arriba es larga y blanca, la de abajo corta y azul.
+ */
+.btn-burger i{
+  position:absolute;
+  right:8px;
+  height:3px;
+  border-radius:3px;
+  transition:all .45s cubic-bezier(.7,0,.2,1);
+}
+.btn-burger i:nth-child(1){width:48px;top:calc(50% - 6px);background:#fff}
+.btn-burger i:nth-child(2){width:26px;top:calc(50% + 3px);background:var(--acc)}
+
+/** Hover (solo ratón): la barra corta se alarga hasta igualar a la larga */
+@media (hover:hover){
+  .btn-burger:hover i:nth-child(2){width:38px}
+}
+
+/** Estado abierto: las dos barras miden lo mismo, se centran y forman una X */
+.btn-burger[aria-expanded="true"] i{width:38px;top:calc(50% - 1.5px)}
+.btn-burger[aria-expanded="true"] i:nth-child(1){transform:rotate(45deg)}
+.btn-burger[aria-expanded="true"] i:nth-child(2){transform:rotate(-45deg)}
+
+/** Pulsación y foco de teclado */
+.btn-burger:active{transform:scale(.92)}
+.btn-burger:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+
+/** Accesibilidad: sin animaciones si el usuario lo pide */
+@media (prefers-reduced-motion:reduce){
+  .btn-burger i{transition:none}
+}
+
+/**
+ * .nav-movil: panel del menú a pantalla completa.
+ * Cerrado: display none. Abierto: display flex + círculo que crece desde la hamburguesa.
+ */
+.nav-movil {
+  --acc: #6b86ff; /* azul de marca */
+  --ink: #0b0f14; /* fondo oscuro */
+  display: none;
+}
+
+.nav-movil.open {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;        /* por si el móvil es muy bajito */
+  background: var(--ink);
+  counter-reset: item;     /* contador para numerar los enlaces */
+  animation: menu-reveal 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+  padding: 8rem 4rem 3rem 4rem;
+}
+
+.nav-movil.open p {
+  width: 100%;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/** Círculo que se abre desde la esquina superior derecha (donde está la hamburguesa) */
+@keyframes menu-reveal {
+  from { clip-path: circle(0 at calc(100% - 34px) 36px); }
+  to   { clip-path: circle(150% at calc(100% - 34px) 36px); }
+}
+
+/**
+ * .menu-link: enlace grande, en mayúsculas, con línea separadora.
+ * Entra con un pequeño desplazamiento hacia arriba y fundido.
+ */
+.nav-movil .menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  color: #fff;
+  text-decoration: none;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  transition: color 0.3s, padding 0.3s;
+}
+
+/** Número del enlace (01, 02...) generado con un contador CSS */
+/* .menu-link:not(.contacto)::before {
+  counter-increment: item;
+  content: counter(item, decimal-leading-zero);
+  color: var(--acc);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+} */
+
+/** Punto final azul, como en los títulos de la web */
+/* .menu-link:not(.contacto)::after {
+  content: ".";
+  color: var(--acc);
+} */
+
+/** Hover solo con ratón; en táctil queda el :active */
+@media (hover: hover) {
+.nav-movil .menu-link:not(.contacto):hover {
+    color: var(--acc);
+    padding-left: 0.4rem; /* pequeño desplazamiento a la derecha */
+  }
+}
+
+.nav-movil .menu-link:active { color: var(--acc); }
+
+/**
+ * .contacto: botón de llamada a la acción.
+ * margin-top:auto lo empuja al final del panel.
+ */
+.nav-movil .menu-link.contacto {
+  justify-content: center;
+  margin-top: auto;
+  padding: 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/**
+ * Entrada escalonada: cada enlace aparece con un retraso mayor.
+ * "backwards" aplica el estado inicial durante el retraso y luego
+ * deja el estilo normal (así no pisa el hover ni el :active).
+ */
+.nav-movil.open .menu-link {
+  animation: menu-link-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.nav-movil.open .menu-link:nth-child(1) { animation-delay: 0.30s; }
+.nav-movil.open .menu-link:nth-child(2) { animation-delay: 0.38s; }
+.nav-movil.open .menu-link:nth-child(3) { animation-delay: 0.46s; }
+.nav-movil.open .menu-link:nth-child(4) { animation-delay: 0.54s; }
+.nav-movil.open .menu-link:nth-child(5) { animation-delay: 0.62s; } /* Contacto */
+
+@keyframes menu-link-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/** Accesibilidad: sin animaciones si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .nav-movil.open,
+  .nav-movil.open .menu-link { animation: none; }
+}
+
+
+/**
+ * Con el menú móvil abierto, el header no debe tener backdrop-filter:
+ * si lo tiene, el menú (position: fixed) se calcula respecto al header
+ * y deja de ocupar toda la pantalla.
+ */
+header.header-principal:has(.nav-movil.open),
+header.header-principal.scrolled:has(.nav-movil.open) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;   /* el menú ya tiene su propio fondo */
+}
+
+/* Bloquea el scroll de la página mientras el menú está abierto */
+body:has(.nav-movil.open) {
+  overflow: hidden;
+}
+
+/* Evita que el scroll del menú se encadene con el de la página */
+.nav-movil.open {
+  overscroll-behavior: contain;
+}

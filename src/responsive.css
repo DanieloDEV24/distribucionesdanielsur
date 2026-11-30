@@ -1,0 +1,1121 @@
+@media screen and (max-width: 1714px) {
+    #iframe-mapa {
+        width: 680px;
+    }
+}
+
+
+@media screen and (max-width: 1690px) {
+    section.home > h1 {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 1663px) {
+    section.contacto .contenedor-contacto {
+        gap: 4rem;
+        padding: 4rem;
+    }
+
+    #iframe-mapa {
+        height: 420px;
+    }
+}
+
+@media screen and (max-width: 1650px) {
+    section.home > h1 {
+        font-size: 7rem;
+        width: 85%;
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 135px);
+        right: calc(50% - 650px);
+    }
+
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 670px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 230px);
+        left: calc(50% - 210px);
+    }
+}
+
+@media screen and (max-width: 1600px) {
+    header.header-principal {
+        padding: 2rem 4rem;
+    }
+
+    header.header-principal.scrolled {
+        padding: 1rem 4rem;
+    }
+}
+
+@media screen and (max-width: 1591px) {
+    #iframe-mapa {
+        width: 630px;
+    }
+}
+
+@media screen and (max-width: 1545px) {
+    section.contacto .contenedor-contacto {
+        padding: 3.5rem;
+    }
+}
+
+@media screen and (max-width: 1523px) {
+    #iframe-mapa {
+        width: 600px;
+    }
+}
+
+@media screen and (max-width: 1493px) {
+    section.contacto .contenedor-contacto {
+        padding: 3rem;
+    }
+
+    #iframe-mapa {
+        width: 570px;
+    }
+
+    section.contacto h2 {
+        font-size: 4.5rem;
+    }
+
+    section.contacto .contenedor-contacto h2 {
+        line-height: .9;
+    }
+}
+
+@media screen and (max-width: 1452px) {
+    section.home {
+        padding: 5rem;
+    }
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 600px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 135px);
+        right: calc(50% - 600px);
+    }
+}
+
+@media screen and (max-width: 1445px) {
+    #iframe-mapa {
+        width: 550px;
+        height: 400px;
+    }
+}
+
+@media screen and (max-width: 1425px) {
+    #iframe-mapa {
+        width: 520px;
+        height: 400px;
+    }
+
+    section.contacto .contenedor-contacto > div:last-child {
+        width: auto;
+    }
+
+    section.contacto .contenedor-contacto {
+        justify-content: space-between;
+    }
+}
+
+@media screen and (max-width: 1400px) {
+    ul.lista-servicios {
+        flex-wrap: wrap;
+        justify-content: stretch;
+        row-gap: 3rem;
+    }
+
+    ul.lista-servicios li {
+        flex: 0 0 calc(50% - 1rem); /* 2 por fila, descontando el gap */
+        width: auto;
+    }
+
+    ul.lista-servicios li:last-of-type {
+        flex: 0 0 100%; /* la última ocupa toda la fila */
+        width: auto;
+    }
+
+    section.porqueNosotros ul.lista-porqueNosotros {
+        flex-wrap: wrap;          /* permite el salto de línea */
+        justify-content: start;
+    }
+
+    ul.lista-porqueNosotros li {
+        box-sizing: border-box;            /* el padding de 2rem cuenta dentro del ancho */
+        width: calc((100% - 2rem) / 2);    /* 100% menos 1 gap, entre 2 */
+    }
+
+    ul.lista-porqueNosotros li:last-child {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1395px) {
+    section.contacto h2 {
+        font-size: 4rem;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp ul {
+        flex-wrap: wrap;
+    }
+
+    #iframe-mapa {
+        width: 530px;
+        height: 430px;
+    }
+}
+
+@media screen and (max-width: 1350px) {
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 550px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 135px);
+        right: calc(50% - 550px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 230px);
+        left: calc(50% - 170px);
+    }
+}
+
+@media screen and (max-width: 1285px) {
+    section.contacto h2 {
+        font-size: 3.5rem;
+    }
+
+    section.contacto p{
+        font-size: 1rem;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp a {
+        font-size: 1.2rem;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp a svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media screen and (max-width: 1272px) {
+    section.home > h1, section.home > p {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1236px) {
+    section.contacto .contenedor-contacto > div {
+        width: 100% !important;
+    }
+
+    section.contacto .contenedor-contacto {
+        flex-wrap: wrap;
+    }
+
+    #iframe-mapa {
+        width: 100%;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp ul {
+        flex-wrap: nowrap;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 500px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 120px);
+        right: calc(50% - 500px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 230px);
+        left: calc(50% - 200px);
+    }
+
+    /* --pad-seccion es el padding lateral del section; los carruseles lo usan para salirse hasta el borde */
+    section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
+        --pad-seccion: 4rem;
+        padding: 6rem var(--pad-seccion);
+        box-sizing: border-box;
+    }
+
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+        font-size: 4.5rem;
+        text-transform: uppercase;
+    }
+
+    header.header-principal nav.nav-principal {
+        display: none;
+    }
+
+    header.header-principal .btn-burger {
+        display: block;
+    }
+
+    ul.grid-bebidas {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, minmax(400px, 1fr));
+        grid-template-areas: "cervezas cervezas"
+                             "refrescos aguas"
+                             "vinos zumos";
+        gap: 2rem;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1110px) {
+    section.home > h1 {
+        font-size: 6rem;
+    }
+
+    .card-home {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: .5rem;
+        gap: .5rem;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-home h4, .card-home p {
+        line-height: 1;
+    }
+
+    .contenedor-icono {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 9px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .contenedor-icono svg {
+        height: 28px;
+        width: 28px;
+    }
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 470px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 120px);
+        right: calc(50% - 470px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 200px);
+        left: calc(50% - 160px);
+    }
+}
+
+@media screen and (max-width: 1025px) {
+
+    section.home > footer {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    section.home > footer a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 45px);
+        left: calc(50% - 470px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 120px);
+        right: calc(50% - 470px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 190px);
+        left: calc(50% - 160px);
+    }
+
+    section.home > h1 {
+        width: 90%;
+    }
+
+    .nav-movil .menu-link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.7rem 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: #fff;
+        text-decoration: none;
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        transition: color 0.3s, padding 0.3s;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 45px);
+        left: calc(50% - 450px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 120px);
+        right: calc(50% - 450px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 190px);
+        left: calc(50% - 160px);
+    }
+
+    section.home {
+        gap: .1rem;
+    }
+}
+
+@media screen and (max-width: 970px) {
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 45px);
+        left: calc(50% - 420px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 120px);
+        right: calc(50% - 420px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 190px);
+        left: calc(50% - 160px);
+    }
+
+    section.home {
+        gap: .1rem;
+    }
+}
+
+@media screen and (max-width: 950px) {
+    section.home > h1 {
+        width: 100%;
+    }
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 400px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 110px);
+        right: calc(50% - 400px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 185px);
+        left: calc(50% - 160px);
+    }
+
+    section.home > p {
+        display: none;
+    }
+
+    section.home > p.parrafo-movil-home {
+        display: block;
+        width: 100%;
+        margin-top: 1rem;
+    }
+}
+
+@media screen and (max-width: 917px) {
+
+    /* ===== Carrusel con scroll-snap: bebidas ===== */
+    /* --pad-seccion viene del bloque de 1200px (y de los de 755px, 661px y 562px) */
+    ul.grid-bebidas {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: var(--pad-seccion);                    /* = franja izquierda: la card anterior sale entera de pantalla */
+        box-sizing: border-box;
+
+        /* El ul se sale por ambos lados hasta los bordes de la pantalla */
+        width: auto;
+        margin-inline: calc(-1 * var(--pad-seccion));
+
+        /* El padding devuelve la 1ª card a la línea del padding del section */
+        padding-inline: var(--pad-seccion);
+        scroll-padding-inline: var(--pad-seccion);  /* el snap deja la card en esa línea */
+
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;                      /* oculta scrollbar en Firefox */
+        -webkit-overflow-scrolling: touch;          /* inercia en iOS */
+
+        clip-path: none;                            /* anula el recorte de versiones anteriores */
+    }
+
+    /* Oculta scrollbar en Chrome/Safari */
+    ul.grid-bebidas::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 85% del área de contenido: asoma un 15% de la siguiente card */
+    ul.grid-bebidas > li {
+        flex: 0 0 85%;
+        min-height: 400px;                          /* sustituye al minmax(400px, 1fr) del grid */
+        scroll-snap-align: start;
+        padding: 1.5rem;
+    }
+
+    section.catalogo ul.grid-bebidas > li > p {
+        font-size: 1.2rem;
+    }
+
+    ul.grid-bebidas > li h3, ul.lista-servicios li h3, ul.lista-porqueNosotros li h3 {
+        font-size: 2.5rem;
+    }
+
+    ul.lista-servicios li p {
+        font-size: 1.2rem;
+    }
+
+    /* Sin zoom en hover: en táctil se queda "pegado" */
+    ul.grid-bebidas > li:hover::before {
+        transform: none;
+    }
+
+    ul.lista-servicios li {
+        flex: 0 0 100%;
+        width: auto;
+    }
+
+    /* ===== Carrusel con scroll-snap: porqué nosotros ===== */
+    section.porqueNosotros ul.lista-porqueNosotros {
+        display: flex;
+        flex-direction: row;               /* fuerza la fila: anula cualquier flex-direction: column de otra regla */
+        flex-wrap: nowrap;                 /* evita que las cards salten de línea */
+        align-items: stretch;              /* todas las cards con la misma altura */
+        gap: var(--pad-seccion);           /* = franja izquierda: la card anterior sale entera de pantalla */
+        box-sizing: border-box;
+
+        /* El ul se sale por ambos lados hasta los bordes de la pantalla */
+        width: auto;
+        margin-inline: calc(-1 * var(--pad-seccion));
+
+        /* El padding lateral devuelve la 1ª card a la línea del padding del section */
+        padding-inline: var(--pad-seccion);
+        /* Holgura vertical para que no se recorte la sombra del cristal ni el hover */
+        padding-block: 1rem;
+        scroll-padding-inline: var(--pad-seccion);  /* el snap deja la card en esa línea */
+
+        overflow-x: auto;                  /* scroll horizontal */
+        scroll-snap-type: x mandatory;     /* cada card se "engancha" al soltar */
+        scrollbar-width: none;             /* oculta scrollbar en Firefox */
+        -webkit-overflow-scrolling: touch; /* inercia en iOS */
+    }
+
+    /* Oculta scrollbar en Chrome/Safari */
+    section.porqueNosotros ul.lista-porqueNosotros::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 85% del área de contenido: se ve una card entera y asoma un 15% de la siguiente */
+    section.porqueNosotros ul.lista-porqueNosotros li {
+        flex: 0 0 85%;                     /* sustituye al width: 100% */
+        width: auto;
+        box-sizing: border-box;            /* el padding no suma al 85% */
+        scroll-snap-align: start;          /* alinea la card con la línea del padding */
+        padding: 2.5rem;
+    }
+
+    section.porqueNosotros ul.lista-porqueNosotros li svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    ul.lista-porqueNosotros li p {
+        font-size: 1.2rem;
+    }
+
+    /* Sin efecto hover: en táctil se queda "pegado" y el translateY se recortaría */
+    section.porqueNosotros ul.lista-porqueNosotros li:hover {
+        transform: none;
+        border-color: rgba(255, 255, 255, 0.25); /* vuelve al borde original */
+    }
+}
+
+@media screen and (max-width: 900px) {
+
+    #card-entrega-oficial {
+        position: absolute;
+        top: calc(50% - 25px);
+        left: calc(50% - 30px);
+    }
+
+    #card-distribuidor-oficial {
+        position: absolute;
+        top: calc(50% - 170px);
+        right: calc(50% - 350px);
+    }
+
+    #card-clientes-oficial {
+        position: absolute;
+        top: calc(50% - 110px);
+        left: calc(50% - 350px);
+    }
+}
+
+@media screen and (max-width: 862px) {
+    section.home > h1 {
+        font-size: 5rem;
+    }
+
+    section.home > footer a {
+        padding: .7rem;
+    }
+}
+
+@media screen and (max-width: 780px) {
+    ul.lista-servicios li {
+        flex: 0 0 100%;
+        width: auto;
+    }
+
+    ul.lista-porqueNosotros li {
+        box-sizing: border-box;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 755px) {
+    section.home {
+        padding: 5rem 4rem;
+    }
+
+    #card-clientes-oficial, #card-distribuidor-oficial, #card-entrega-oficial {
+        display: none;
+    }
+
+    section.home > p.parrafo-movil-home {
+        margin: 0;
+    }
+
+    section.home > footer {
+        flex-wrap: wrap;
+    }
+
+    /* Padding lateral y variable del carrusel siempre juntos */
+    section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
+        --pad-seccion: 3rem;
+        padding: 5rem var(--pad-seccion);
+        box-sizing: border-box;
+    }
+
+    footer.footer-principal {
+        padding: 3rem;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp ul {
+        flex-wrap: wrap;
+    }
+
+    section.contacto p, section {
+        font-size: 1.2rem;
+    }
+
+    section.contacto .contenedor-contacto {
+        padding: 3rem 2rem;
+    }
+
+    .banda-logo {
+        height: 80px;
+        width: auto;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+    .banda-logo.amstel {
+        height: 100px;
+    }
+
+    .banda-logo.cruzcampo {
+        height: 90px;
+    }
+
+    .banda-logo.cocacola {
+        height: 70px;
+    }
+
+    .banda-pista {
+        gap: 8rem;
+    }
+}
+
+@media screen and (max-width: 730px) {
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+        font-size: 4rem;
+    }
+
+    footer.footer-principal .copyright-footer {
+        flex-wrap: wrap;
+    }
+
+    footer.footer-principal .copyright-footer > p {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 708px) {
+    section.home > h1 {
+        font-size: 6rem;
+    }
+}
+
+@media screen and (max-width: 709px) {
+    section.home {
+        padding: 5rem 3rem;
+    }
+
+    section.home > h1 {
+        font-size: 5rem;
+    }
+}
+
+@media screen and (max-width: 676px) {
+
+    section.home > h1 {
+        font-size: 6.5rem;
+    }
+
+    header.header-principal {
+        padding: 2rem 3rem;
+    }
+
+    header.header-principal.scrolled {
+        padding: 2rem 3rem;
+    }
+
+    .nav-movil.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        overflow-y: auto;
+        background: var(--ink);
+        counter-reset: item;
+        animation: menu-reveal 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+        padding: 8rem 3rem 3rem 3rem;
+    }
+}
+
+@media screen and (max-width: 661px) {
+    section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
+        --pad-seccion: 3rem;
+        padding: 6rem var(--pad-seccion);
+        box-sizing: border-box;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    #iframe-mapa {
+        height: 350px;
+    }
+
+    section.contacto .contenedor-contacto {
+        gap: 2.5rem;
+    }
+
+    section.home > h1 {
+        font-size: 5rem;
+    }
+
+    header.header-principal > a, footer.footer-principal .contenido-principal-footer a.logo {
+        width: 85px;
+    }
+
+}
+
+@media screen and (max-width: 642px) {
+    section.porqueNosotros ul.lista-porqueNosotros li {
+        flex: 0 0 85%;
+        width: auto;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        padding: 2rem;
+    }
+
+    .nav-movil .menu-link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.4rem 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: #fff;
+        text-decoration: none;
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        transition: color 0.3s, padding 0.3s;
+    }
+}
+
+@media screen and (max-width: 629px) {
+    section.contacto h2 {
+        font-size: 3.5rem;
+    }
+
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2 {
+        font-size: 3.8rem;
+    }
+
+    .banda-pista {
+        gap: 6rem;
+    }
+}
+
+@media screen and (max-width: 620px) {
+
+    section.home > h1 {
+        font-size: 6rem;
+    }
+
+    .banda-logo {
+        height: 70px;
+        width: auto;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+    .banda-logo.amstel {
+        height: 90px;
+    }
+
+    .banda-logo.cruzcampo {
+        height: 80px;
+    }
+
+    .banda-logo.cocacola {
+        height: 60px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    footer.footer-principal .contenido-principal-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 1rem;
+    }
+
+    footer.footer-principal .contenido-principal-footer .contactos-footer {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 562px) {
+    /* section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+        font-size: 3rem;
+    } */
+
+    /* Aquí estaba el desborde: el padding bajaba a 2rem pero --pad-seccion seguía en 3rem */
+    section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
+        --pad-seccion: 2rem;
+        padding: 5rem var(--pad-seccion);
+        box-sizing: border-box;
+    }
+
+    section.catalogo .div-catalogo p, section.servicios p, section.porqueNosotros p, section.contacto p {
+        font-size: 1.2rem;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    section.home > h1 {
+        font-size: 5.5rem;
+    }
+
+    section.porqueNosotros ul.lista-porqueNosotros li {
+        flex: 0 0 85%;
+        width: auto;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        padding: 1.7rem;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    ul.grid-bebidas > li {
+        flex: 0 0 85%;
+        min-height: 400px;
+        scroll-snap-align: start;
+        padding: 1rem;
+    }
+
+    ul.grid-bebidas > li h3, ul.lista-servicios li h3, ul.lista-porqueNosotros li h3 {
+        font-size: 2.2rem;
+    }
+
+    section.catalogo ul.grid-bebidas > li > p, ul.lista-servicios li p, ul.lista-porqueNosotros li p {
+        font-size: 1.2rem;
+    }
+
+    #iframe-mapa {
+        height: 300px;
+    }
+
+    
+    section.contacto {
+        padding: 0;
+    }
+
+    section.contacto > div.contenedor-contacto {
+        border-radius: 0px;
+    }
+
+    footer.footer-principal {
+        padding: 2rem;
+    }
+}
+
+@media screen and (max-width: 455px) {
+
+    section.home {
+        padding: 5rem 2rem;
+    }
+
+    .banda-pista {
+        gap: 5rem;
+    }
+
+    .banda-logo {
+        height: 70px;
+        width: auto;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+    .banda-logo.amstel {
+        height: 80px;
+    }
+
+    .banda-logo.cruzcampo {
+        height: 70px;
+    }
+
+    .banda-logo.cocacola {
+        height: 50px;
+    }
+
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2 {
+        font-size: 3.5rem;
+    }
+
+    section.porqueNosotros ul.lista-porqueNosotros li {
+        flex: 0 0 85%;
+        width: auto;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        padding: 1.5rem;
+    }
+
+    section.porqueNosotros ul.lista-porqueNosotros li svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    ul.grid-bebidas > li h3, ul.lista-servicios li h3, ul.lista-porqueNosotros li h3 {
+        font-size: 2rem;
+    }
+
+    .nav-movil .menu-link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: #fff;
+        text-decoration: none;
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        transition: color 0.3s, padding 0.3s;
+    }
+}
+
+@media screen and (max-width: 438px) {
+    footer.footer-principal .contenido-principal-footer .contactos-footer {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    footer.footer-principal .copyright-footer {
+        margin-top: 1rem;
+    }
+}
+
+
+@media screen and (max-width: 425px) {
+
+    section.home > h1 {
+        font-size: 4.5rem;
+    }
+
+    #iframe-mapa {
+        height: 270px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+     footer.footer-principal {
+        padding: 1rem;
+     }
+}
+
+@media screen and (max-width: 386px) {
+
+    section.home > h1 {
+        font-size: 4rem;
+    }
+}
+
+
+@media screen and (max-width: 372px) {
+    section.home > p.parrafo-movil-home {
+        display: none;
+    }
+
+    section.home > footer {
+        margin-top: 0rem;
+    }
+
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+        font-size: 3.2rem;
+    }
+
+    #iframe-mapa {
+        height: 250px;
+    }
+
+    section.catalogo, section.servicios, section.porqueNosotros, section.contacto .contenedor-contacto{
+        --pad-seccion: 1.5rem;
+        padding: 4rem var(--pad-seccion);
+        box-sizing: border-box;
+    }
+
+    .nav-movil .menu-link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.7rem 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: #fff;
+        text-decoration: none;
+        font-size: 3.2rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        transition: color 0.3s, padding 0.3s;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2 {
+        font-size: 2.8rem;
+    }
+
+    .nav-movil .menu-link {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        color: #fff;
+        text-decoration: none;
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        transition: color 0.3s, padding 0.3s;
+    }
+
+    ul.grid-bebidas > li {
+        flex: 0 0 85%;
+        min-height: 350px;
+        scroll-snap-align: start;
+        padding: 1rem;
+    }
+}
