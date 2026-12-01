@@ -210,9 +210,9 @@
         font-size: 1rem;
     }
 
-    section.contacto .contenedor-contacto > div.telf-whatsapp a {
+    /* section.contacto .contenedor-contacto > div.telf-whatsapp a {
         font-size: 1.2rem;
-    }
+    } */
 
     section.contacto .contenedor-contacto > div.telf-whatsapp a svg {
         width: 24px;
@@ -362,6 +362,7 @@
     section.home > footer {
         width: 100%;
         margin-top: 1rem;
+        gap: 1rem;
     }
 
     section.home > footer a {
@@ -637,7 +638,11 @@
     }
 
     section.home > footer a {
-        padding: .7rem;
+        padding: .8rem;
+    }
+
+    section.contacto .contenedor-contacto > div.telf-whatsapp a {
+        padding: 1rem
     }
 }
 
