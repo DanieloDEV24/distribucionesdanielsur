@@ -948,7 +948,7 @@
     }
 
     section.contacto > div.contenedor-contacto {
-        border-radius: 0px;
+        border-radius: 32px 32px 0px 0px;
     }
 
     footer.footer-principal {
