@@ -17,7 +17,7 @@ section.home {
   width: 100%;
   background:
     linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url(./assets/images/almacen.png);
+    url(./assets/images/almacen.webp);
   background-size: cover;
   background-position: center;
   display: flex;
@@ -411,11 +411,11 @@ ul.grid-bebidas > li:hover::before {
 }
 
 /* Cada tarjeta solo define su imagen y su grid-area */
-ul.grid-bebidas .cervezas      { grid-area: cervezas; --img: url("./assets/images/cervezas.png"); }
+ul.grid-bebidas .cervezas      { grid-area: cervezas; --img: url("./assets/images/cervezas.webp"); }
 ul.grid-bebidas .refrescos     { grid-area: refrescos; --img: url("./assets/images/refrescos.webp"); }
-ul.grid-bebidas .agua          { grid-area: aguas;    --img: url("./assets/images/agua.png"); }
-ul.grid-bebidas .vinos-licores { grid-area: vinos;    --img: url("./assets/images/vino.png"); }
-ul.grid-bebidas .otros         { grid-area: zumos;    --img: url("./assets/images/zumo.jpg"); }
+ul.grid-bebidas .agua          { grid-area: aguas;    --img: url("./assets/images/agua.webp"); }
+ul.grid-bebidas .vinos-licores { grid-area: vinos;    --img: url("./assets/images/vino.webp"); }
+ul.grid-bebidas .otros         { grid-area: zumos;    --img: url("./assets/images/zumo.webp"); }
 
 ul.lista-servicios {
   padding: 0;

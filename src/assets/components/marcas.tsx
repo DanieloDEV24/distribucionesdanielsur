@@ -1,12 +1,12 @@
 import { useCallback, useSyncExternalStore } from 'react'
 import { motion, type Variants } from 'motion/react'
-import cruzcampo from '../images/cruzcampo.png'
-import heineken from '../images/heineken.png'
-import amstel from '../images/amstel.png'
-import aguila from '../images/aguila.png'
-import cocacola from '../images/cocacola.png'
-import fanta from '../images/fanta.png'
-import sevenUp from '../images/7up.png'
+import cruzcampo from '../images/cruzcampo.webp'
+import heineken from '../images/heineken.webp'
+import amstel from '../images/amstel.webp'
+import aguila from '../images/aguila.webp'
+import cocacola from '../images/cocacola.webp'
+import fanta from '../images/fanta.webp'
+import sevenUp from '../images/7up.webp'
 
 const marcas = [
     { nombre: 'Cruzcampo', src: cruzcampo },

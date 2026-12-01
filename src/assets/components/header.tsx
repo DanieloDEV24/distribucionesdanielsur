@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, type Variants } from 'motion/react'
-import logo from '../images/logo-header.png'
+import logo from '../images/logo-header.webp'
 
 /**
  * Variantes de la cabecera.

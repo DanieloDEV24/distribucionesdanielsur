@@ -1,4 +1,4 @@
-import logo from '../images/logo-header.png'
+import logo from '../images/logo-header.webp'
 
 export const Footer = () => {
     return (
