@@ -94,7 +94,7 @@ export const Header = () => {
                 whileHover={{ scale: 1.1, rotate: -4, transition: { type: 'spring', stiffness: 300, damping: 12 } }}
                 whileTap={{ scale: 0.92 }}
             >
-                <img src={logo} alt="" />
+                <img src={logo} alt="Logo de Distribuciones DanielSur" />
             </motion.a>
 
             {/* Navegación: los enlaces entran uno tras otro */}

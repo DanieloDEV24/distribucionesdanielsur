@@ -15,11 +15,15 @@ function App() {
   return (
     <>
       <Header/>
-      <Home/>
-      <Catalogo/>
-      <Servicios/>
-      <PorqueNosotros/>
-      <Contacto/>
+      <main>
+        
+        <Home/>
+        <Catalogo/>
+        <Servicios/>
+        <PorqueNosotros/>
+        <Contacto/>
+        
+      </main>
       <Footer/>
     </>
   )

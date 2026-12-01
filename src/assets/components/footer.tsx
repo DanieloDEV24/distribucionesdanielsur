@@ -5,7 +5,7 @@ export const Footer = () => {
         <footer className="footer-principal">
              <div className="contenido-principal-footer">
                 <a href="" className='logo'>
-                    <img src={logo} alt="" />
+                    <img src={logo} alt="Logo de Distribuciones DanielSur" />
                 </a>
 
                 <div className="contactos-footer">

@@ -121,6 +121,7 @@ section.home > footer a {
 section.home > footer a.btn-presupuesto {
   border-color: transparent;
   background-color: #6F8CFF;
+  color: #0A1117;
 }
 
 /**
@@ -175,9 +176,10 @@ header.header-principal nav.nav-principal a {
 }
 
 header.header-principal nav.nav-principal a.contacto {
-  padding: .6rem 1.5rem;
+  padding: .6rem 2.5rem;
   background-color: #6F8CFF;
   border-radius: 50px;
+  color: #0A1117;
 }
 
 

@@ -18,6 +18,8 @@ export const Contacto = () => {
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2675.381857221486!2d-4.697412075308395!3d37.11503931994078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7298cd8ad48d5f%3A0xe827b0d0a0b70543!2sC.%20el%20Convento%2C%2029%2C%2029531%20Humilladero%2C%20M%C3%A1laga!5e0!3m2!1ses!2ses!4v1795459918464!5m2!1ses!2ses"
                     width="730"
                     height="450"
+
+                    title="Mapa con la ubicación del negocio en Calle el Convento, 29, Humilladero (Málaga)"
                     // En React el style es un objeto, no un string
                     style={{ border: 0, borderRadius: "20px"}}
                     // allowfullscreen -> allowFullScreen
