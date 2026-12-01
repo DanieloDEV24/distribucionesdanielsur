@@ -898,7 +898,7 @@
 
     /* Aquí estaba el desborde: el padding bajaba a 2rem pero --pad-seccion seguía en 3rem */
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
-        --pad-seccion: 2rem;
+        --pad-seccion: 1.5rem;
         padding: 3rem var(--pad-seccion);
         box-sizing: border-box;
     }
