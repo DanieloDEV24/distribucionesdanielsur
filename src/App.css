@@ -4,6 +4,8 @@
 @font-face {
   font-family: 'texto';
   src: url(./assets/fonts/FamiljenGrotesk-Variable.ttf);
+  font-style: normal;
+  font-display: swap; /* Muestra la fuente de respaldo y cambia cuando la web font esté lista */
 }
 
 /* ---------- Fondo global (degradado) ---------- */
