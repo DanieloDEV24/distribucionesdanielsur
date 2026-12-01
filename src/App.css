@@ -6,6 +6,45 @@
   src: url(./assets/fonts/FamiljenGrotesk-Variable.ttf);
 }
 
+/* ---------- Fondo global (degradado) ---------- */
+
+/**
+ * Variables del fondo.
+ * --bg-base: color de respaldo (el más oscuro del degradado).
+ * --bg-degradado: degradado diagonal que va fijo detrás de toda la web.
+ */
+:root {
+  --bg-base: #0a1117;
+  --bg-degradado: linear-gradient(135deg, #0a1117 0%, #0e1b2c 48%, #0a1117 100%);
+}
+
+/**
+ * html: aporta el color de respaldo.
+ * body: SIN fondo propio, para que el degradado de body::before se vea.
+ * (si otro CSS le pone background a body, #root o .app, quítaselo o no se verá)
+ */
+html {
+  background-color: var(--bg-base);
+}
+
+body {
+  background: none;
+}
+
+/**
+ * body::before: capa fija con el degradado diagonal (opción C).
+ * position: fixed funciona bien en iOS; background-attachment: fixed no.
+ * z-index: -1 la deja detrás de todo el contenido.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none; /* no bloquea toques ni clics */
+  background: var(--bg-degradado);
+}
+
 /**
  * section.home: hero principal con la imagen del almacén.
  * height: 100vh como respaldo y 100svh (altura visible real) para iOS,
@@ -147,35 +186,16 @@ header.header-principal nav.nav-principal a.contacto {
 
 /**
  * .banda-marcas: contenedor exterior de la banda.
- * Aloja el difuminado de los bordes (::before / ::after). No hace scroll,
- * así los degradados quedan fijos en los bordes mientras los logos se mueven.
+ * Difumina los bordes con una máscara en vez de capas del color del fondo:
+ * así funciona sobre cualquier fondo (tonal + degradado) sin tener que
+ * igualar ningún color. No hace scroll, así el difuminado queda fijo en
+ * los bordes mientras los logos se mueven.
  */
 .banda-marcas {
-  --fondo: #0e151c; /* IMPORTANTE: mismo color que el fondo (body) de tu web */
   position: relative;
   width: 100%;
-}
-
-/* Bordes difuminados: del color de fondo a transparente */
-.banda-marcas::before,
-.banda-marcas::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 10%;
-  z-index: 1;
-  pointer-events: none; /* no bloquea el toque ni el hover */
-}
-
-.banda-marcas::before {
-  left: 0;
-  background: linear-gradient(to right, var(--fondo), transparent);
-}
-
-.banda-marcas::after {
-  right: 0;
-  background: linear-gradient(to left, var(--fondo), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); /* Safari */
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
 /**
@@ -232,7 +252,7 @@ header.header-principal nav.nav-principal a.contacto {
 /* ---------- Catálogo ---------- */
 
 section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
-  padding: 7rem 5rem;
+  padding: 3rem 5rem;
   box-sizing: border-box; 
 }
 
@@ -360,10 +380,10 @@ ul.grid-bebidas > li h3 span {
 ul.grid-bebidas {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(2, minmax(400px, 1fr));
+  grid-template-rows: repeat(2, minmax(500px, 1fr));
   grid-template-areas: "cervezas cervezas cervezas refrescos refrescos refrescos"
               "aguas aguas vinos vinos zumos zumos";
-  gap: 2rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -372,7 +392,7 @@ ul.grid-bebidas > li {
   flex-direction: column;
   align-items: start;
   justify-content: end;
-  border-radius: 20px;
+  border-radius: 7px;
   box-sizing: border-box;
   padding: 1rem 1.2rem;
   border: 1px solid #2d3f47;
@@ -453,7 +473,7 @@ ul.lista-porqueNosotros li p {
 
 section.porqueNosotros ul.lista-porqueNosotros {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: stretch;
   gap: 2rem;
   padding: 0;
