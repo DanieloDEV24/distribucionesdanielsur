@@ -46,6 +46,10 @@ export const PorqueNosotros = () => {
             >
                 Por qué <span>elegirnos.</span>
             </motion.h2>
+            
+            <motion.p>
+                Porque somos los mejores en lo nuestro, con un servicio rápido y de calidad, y productos originales de las marcas líderes.
+            </motion.p>
 
             {/* Lista: entra como un solo bloque; las li quedan libres para tu CSS */}
             <motion.ul
