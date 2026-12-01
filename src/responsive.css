@@ -880,6 +880,10 @@
         width: 100%;
         justify-content: center;
     }
+
+    .banda-pista {
+        gap: 5rem;
+    }
 }
 
 @media screen and (max-width: 562px) {
@@ -954,7 +958,7 @@
     }
 
     .banda-pista {
-        gap: 5rem;
+        gap: 4rem;
     }
 
     .banda-logo {

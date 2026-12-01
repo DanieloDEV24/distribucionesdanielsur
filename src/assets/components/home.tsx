@@ -106,7 +106,7 @@ export const Home = () => {
             {/* Botones: entran con rebote y reaccionan al hover/click */}
             <motion.footer className="btns-home" variants={botones}>
                 <motion.a
-                    href=""
+                    href="/#contacto"
                     className="btn-presupuesto"
                     whileHover={{ scale: 1.08, transition: { type: "spring", stiffness: 300, damping: 12 } }}
                     whileTap={{ scale: 0.94 }}
@@ -114,7 +114,7 @@ export const Home = () => {
                     Pedir presupuesto
                 </motion.a>
                 <motion.a
-                    href=""
+                    href="/#catalogo"
                     className="btn-catalogo"
                     whileHover={{ scale: 1.08, transition: { type: "spring", stiffness: 300, damping: 12 } }}
                     whileTap={{ scale: 0.94 }}
