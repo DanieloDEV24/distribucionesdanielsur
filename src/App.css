@@ -219,32 +219,40 @@ section.catalogo ul.grid-bebidas {
 }
 
 
+/**
+ * .card-home: tarjeta flotante "cristal" del hero.
+ * Orden importante: -webkit- primero y el estándar al final,
+ * para que el minificador conserve backdrop-filter.
+ */
 .card-home {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: .7rem;
   gap: 1rem;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px) saturate(160%);
+
+  background: rgba(255, 255, 255, 0.12); /* fondo original, sin tinte oscuro */
+
   -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+  backdrop-filter: blur(16px) saturate(160%);         /* estándar, siempre el último */
 
   /* Canto y sombra del vidrio */
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  z-index: 2; /* por encima del título */
 }
 
-.card-home h4, .card-home p {
-  margin: 0;
-}
-
+/**
+ * .contenedor-icono: cuadrado de cristal que envuelve el icono de la card.
+ */
 .contenedor-icono {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+  background: rgba(255, 255, 255, 0.12); /* fondo original */
 
-  /* Canto y sombra del vidrio */
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+  backdrop-filter: blur(16px) saturate(160%);         /* estándar, siempre el último */
+
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -253,6 +261,28 @@ section.catalogo ul.grid-bebidas {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/**
+ * Tarjetas de "Por qué nosotros": mismo cristal, mismo orden de prefijos.
+ */
+ul.lista-porqueNosotros li {
+  background: rgba(255, 255, 255, 0.12);
+
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+  backdrop-filter: blur(16px) saturate(160%);         /* estándar, siempre el último */
+
+  /* Canto y sombra del vidrio */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  width: 100%;
+  transition: all .3s ease-in-out;
+}
+
+.card-home h4, .card-home p {
+  margin: 0;
 }
 
 .card-home svg, .contenedor-texto p {
