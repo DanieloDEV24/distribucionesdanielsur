@@ -1,4 +1,10 @@
-import { useCallback, useSyncExternalStore } from 'react'
+import {
+    useCallback,
+    useEffect,
+    useRef,
+    useSyncExternalStore,
+    type PointerEvent as PunteroReact,
+} from 'react'
 import { motion, type Variants } from 'motion/react'
 import cruzcampo from '../images/cruzcampo.webp'
 import heineken from '../images/heineken.webp'
@@ -17,6 +23,28 @@ const marcas = [
     { nombre: 'Fanta', src: fanta },
     { nombre: '7UP', src: sevenUp },
 ]
+
+/**
+ * Veces que se repite la lista de marcas en la banda,
+ * para que el bucle sea continuo.
+ */
+const COPIAS = 3
+
+/**
+ * Velocidad de la banda, en píxeles por segundo.
+ */
+const VELOCIDAD = 40
+
+/**
+ * Clase CSS con la altura propia de cada logo (ver .banda-logo.* en el CSS).
+ * Las marcas que no aparecen aquí usan la altura por defecto.
+ */
+const CLASE_LOGO: Record<string, string> = {
+    'Coca-Cola': 'cocacola',
+    Amstel: 'amstel',
+    Aguila: 'amstel',
+    Cruzcampo: 'cruzcampo',
+}
 
 /**
  * Media query a partir de la cual se desactivan las animaciones.
@@ -56,6 +84,93 @@ const useMediaQuery = (query: string): boolean => {
 }
 
 /**
+ * Hook que mueve la banda de marcas en bucle infinito.
+ * No usa animación CSS: avanza el scrollLeft de la ventana con
+ * requestAnimationFrame, porque Safari iOS pintaba a medias la capa
+ * animada con transform y dejaba huecos en la tira de logos.
+ * @returns ref de la ventana con scroll y handlers para pausar con el ratón.
+ */
+const useBandaContinua = () => {
+    // Ventana con overflow hidden (.banda-scroll); su primer hijo es la pista
+    const ventana = useRef<HTMLDivElement>(null)
+
+    // true mientras el ratón está encima (en táctil nunca se activa)
+    const pausado = useRef(false)
+
+    useEffect(() => {
+        const el = ventana.current
+        const pista = el?.firstElementChild as HTMLElement | null
+        if (!el || !pista) return undefined
+
+        // Respeta a quien prefiere menos movimiento
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+        let posicion = 0               // posición real, con decimales
+        let ultimo = performance.now() // marca de tiempo del frame anterior
+        let visible = true             // la banda está en pantalla
+        let unaCopia = 0               // ancho de una copia de la lista
+        let frame = 0                  // id del requestAnimationFrame
+
+        // Mide una copia; se repite si cambia el tamaño (carga de imágenes, giro del móvil...)
+        const medir = () => {
+            unaCopia = pista.offsetWidth / COPIAS
+        }
+        medir()
+        const observadorTamano = new ResizeObserver(medir)
+        observadorTamano.observe(pista)
+
+        // Solo animamos mientras la banda se ve (ahorra batería en móvil)
+        const observadorVista = new IntersectionObserver(([entrada]) => {
+            visible = entrada.isIntersecting
+        })
+        observadorVista.observe(el)
+
+        /**
+         * Un frame de la animación.
+         * @param ahora - Marca de tiempo que da requestAnimationFrame.
+         */
+        const tick = (ahora: number) => {
+            // dt acotado: si la pestaña estuvo en segundo plano no da un salto
+            const dt = Math.min(ahora - ultimo, 50)
+            ultimo = ahora
+
+            if (visible && !pausado.current && unaCopia > 0) {
+                posicion += (VELOCIDAD * dt) / 1000
+                // Al recorrer una copia entera se vuelve al inicio sin que se note
+                if (posicion >= unaCopia) posicion -= unaCopia
+                el.scrollLeft = posicion
+            }
+
+            frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+
+        // Limpieza al desmontar el componente
+        return () => {
+            cancelAnimationFrame(frame)
+            observadorTamano.disconnect()
+            observadorVista.disconnect()
+        }
+    }, [])
+
+    /**
+     * Pausa la banda, pero solo con ratón (en iOS el hover se quedaría "pegado").
+     */
+    const alEntrar = (e: PunteroReact<HTMLDivElement>) => {
+        if (e.pointerType === 'mouse') pausado.current = true
+    }
+
+    /**
+     * Reanuda la banda al salir el puntero.
+     */
+    const alSalir = () => {
+        pausado.current = false
+    }
+
+    return { ventana, alEntrar, alSalir }
+}
+
+/**
  * Variantes del bloque de marcas.
  * Escalona la entrada del texto y de la banda de logos.
  */
@@ -80,8 +195,8 @@ const textoMarcas: Variants = {
 
 /**
  * Variantes de la banda de logos.
- * Solo anima opacidad y escala del contenedor (no de la pista),
- * así no interfiere con el scroll continuo hecho en CSS.
+ * Solo anima opacidad y escala del contenedor exterior (no de la pista),
+ * así no interfiere con el movimiento continuo del scrollLeft.
  */
 const bandaVariantes: Variants = {
     oculto: { opacity: 0, scale: 0.95 },
@@ -151,10 +266,14 @@ const variantesCard = (delay: number): Variants => ({
  * salvo en móvil (≤ 917px), donde no hay animaciones de entrada
  * porque las cards forman un carrusel horizontal.
  * Los hover de las tarjetas son los de CSS, Motion no los toca.
+ * El movimiento continuo de la banda lo hace useBandaContinua (scrollLeft).
  */
 export const Catalogo = () => {
     // true cuando la pantalla es de 917px o menos
     const esMovil = useMediaQuery(QUERY_MOVIL)
+
+    // Ref de la ventana de la banda y handlers de pausa con el ratón
+    const { ventana, alEntrar, alSalir } = useBandaContinua()
 
     /**
      * Devuelve las props de animación de entrada para un elemento.
@@ -186,19 +305,30 @@ export const Catalogo = () => {
             <motion.div className="marcas" {...entrada(bloqueMarcas, 0.4)}>
                 <motion.p {...hijo(textoMarcas)}>Algunas de nuestras marcas:</motion.p>
 
-                {/* Banda: el movimiento continuo sigue siendo el de tu CSS */}
-                <motion.div className="banda-marcas" {...hijo(bandaVariantes)}>
-                    <div className="banda-pista">
-                        {/* Se renderiza varias veces para que el bucle sea continuo */}
-                        {[...marcas, ...marcas, ...marcas].map((marca, i) => (
-                            <img
-                                key={i}
-                                src={marca.src}
-                                alt={marca.nombre}
-                                aria-hidden={i >= marcas.length}
-                                className={`banda-logo ${(marca.nombre === 'Coca-Cola') ? 'cocacola' : (marca.nombre === 'Amstel' || marca.nombre === 'Aguila') ? 'amstel' : (marca.nombre === 'Cruzcampo') ? 'cruzcampo' : ''}`}
-                            />
-                        ))}
+                {/* Contenedor exterior: lleva los degradados de los bordes y la pausa con ratón */}
+                <motion.div
+                    className="banda-marcas"
+                    onPointerEnter={alEntrar}
+                    onPointerLeave={alSalir}
+                    {...hijo(bandaVariantes)}
+                >
+                    {/* Ventana con overflow hidden: su scrollLeft se mueve en useBandaContinua */}
+                    <div className="banda-scroll" ref={ventana}>
+                        <div className="banda-pista">
+                            {/* Se renderiza COPIAS veces para que el bucle sea continuo */}
+                            {Array.from({ length: COPIAS }).flatMap((_, copia) =>
+                                marcas.map((marca) => (
+                                    <img
+                                        key={`${copia}-${marca.nombre}`}
+                                        src={marca.src}
+                                        // Solo la primera copia tiene texto alternativo; las repetidas se ocultan al lector
+                                        alt={copia === 0 ? marca.nombre : ''}
+                                        aria-hidden={copia === 0 ? undefined : true}
+                                        className={`banda-logo ${CLASE_LOGO[marca.nombre] ?? ''}`}
+                                    />
+                                ))
+                            )}
+                        </div>
                     </div>
                 </motion.div>
             </motion.div>

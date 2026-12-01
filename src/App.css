@@ -146,15 +146,13 @@ header.header-principal nav.nav-principal a.contacto {
 /* ---------- Banda de marcas ---------- */
 
 /**
- * .banda-marcas: ventana visible de la banda de logos.
- * El difuminado de los bordes se hace con dos degradados superpuestos
- * (::before / ::after) en vez de mask-image, porque Safari iOS pinta
- * a trozos una capa animada que lleva máscara.
+ * .banda-marcas: contenedor exterior de la banda.
+ * Aloja el difuminado de los bordes (::before / ::after). No hace scroll,
+ * así los degradados quedan fijos en los bordes mientras los logos se mueven.
  */
 .banda-marcas {
   --fondo: #0e151c; /* IMPORTANTE: mismo color que el fondo (body) de tu web */
   position: relative;
-  overflow: hidden;
   width: 100%;
 }
 
@@ -167,7 +165,7 @@ header.header-principal nav.nav-principal a.contacto {
   bottom: 0;
   width: 10%;
   z-index: 1;
-  pointer-events: none; /* no bloquea el hover ni el toque */
+  pointer-events: none; /* no bloquea el toque ni el hover */
 }
 
 .banda-marcas::before {
@@ -181,26 +179,28 @@ header.header-principal nav.nav-principal a.contacto {
 }
 
 /**
- * .banda-pista: tira de logos que se desplaza en bucle.
- * Sin will-change: en iOS forzaba una capa enorme que se pintaba a medias.
+ * .banda-scroll: ventana que recorta la tira de logos.
+ * No se anima con CSS: el componente Catalogo mueve su scrollLeft con
+ * requestAnimationFrame, porque Safari iOS pintaba a medias la capa
+ * animada con transform y dejaba huecos en la tira.
+ */
+.banda-scroll {
+  overflow: hidden;
+  width: 100%;
+}
+
+/**
+ * .banda-pista: tira con las marcas repetidas COPIAS veces
+ * (la constante COPIAS está en Catalogo.tsx).
  */
 .banda-pista {
   --gap: 10rem;
-  --copias: 3; /* debe coincidir con las copias del componente */
 
   display: flex;
   align-items: center;
   gap: var(--gap);
   padding-right: var(--gap); /* el gap "que falta" tras el último logo */
   width: max-content;
-  animation: girar 25s linear infinite;
-}
-
-/* Pausa al pasar el ratón; solo con ratón (en iOS el hover se queda "pegado") */
-@media (hover: hover) {
-  .banda-marcas:hover .banda-pista {
-    animation-play-state: paused;
-  }
 }
 
 .banda-logo {
@@ -222,21 +222,11 @@ header.header-principal nav.nav-principal a.contacto {
   height: 120px;
 }
 
-@keyframes girar {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-100% / var(--copias))); }
-}
-
-/* En móvil la tira es más corta: menos ancho de capa que pintar */
+/* En móvil la tira es más corta: menos ancho que mantener */
 @media (max-width: 768px) {
   .banda-pista {
     --gap: 4rem;
   }
-}
-
-/* Respeta a quien prefiere menos movimiento */
-@media (prefers-reduced-motion: reduce) {
-  .banda-pista { animation: none; }
 }
 
 /* ---------- Catálogo ---------- */
