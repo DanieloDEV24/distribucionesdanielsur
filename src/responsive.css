@@ -899,13 +899,20 @@
     /* Aquí estaba el desborde: el padding bajaba a 2rem pero --pad-seccion seguía en 3rem */
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
         --pad-seccion: 1.5rem;
-        padding: 3rem var(--pad-seccion);
+        padding: 2rem var(--pad-seccion);
         box-sizing: border-box;
+    }
+
+    section.catalogo .div-catalogo h2, section.servicios h2, section.porqueNosotros h2, section.contacto h2{
+        margin-bottom: 1rem;
     }
 
     section.catalogo .div-catalogo p, section.servicios p, section.porqueNosotros p, section.contacto p {
         font-size: 1.2rem;
+        margin-bottom: 0rem;
     }
+
+
 }
 
 @media screen and (max-width: 550px) {
@@ -1079,7 +1086,7 @@
 
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto .contenedor-contacto{
         --pad-seccion: 1.2rem;
-        padding: 3rem var(--pad-seccion);
+        padding: 2rem var(--pad-seccion);
         box-sizing: border-box;
     }
 
