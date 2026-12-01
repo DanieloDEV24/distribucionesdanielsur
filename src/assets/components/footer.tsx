@@ -9,9 +9,9 @@ export const Footer = () => {
                 </a>
 
                 <div className="contactos-footer">
-                    <a href="">685 16 76 79</a>
-                    <a href="">635 53 16 92</a>
-                    <a href="">WhatsApp</a>
+                    <a href="tel:+34685167679">685 16 76 79</a>
+                    <a href="tel:+34635531692">635 53 16 92</a>
+                    <a href="https://wa.me/34685167679" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                 </div>
              </div>
 

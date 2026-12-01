@@ -267,7 +267,7 @@
     /* --pad-seccion es el padding lateral del section; los carruseles lo usan para salirse hasta el borde */
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
         --pad-seccion: 4rem;
-        padding: 6rem var(--pad-seccion);
+        padding: 5rem var(--pad-seccion);
         box-sizing: border-box;
     }
 
@@ -673,7 +673,7 @@
     /* Padding lateral y variable del carrusel siempre juntos */
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
         --pad-seccion: 3rem;
-        padding: 5rem var(--pad-seccion);
+        padding: 4rem var(--pad-seccion);
         box-sizing: border-box;
     }
 
@@ -736,6 +736,11 @@
     section.home > h1 {
         font-size: 6rem;
     }
+
+    ul.grid-bebidas, section.porqueNosotros ul.lista-porqueNosotros {
+        margin-bottom: 0rem;
+        padding-bottom: 0rem;
+    }
 }
 
 @media screen and (max-width: 709px) {
@@ -779,7 +784,7 @@
 @media screen and (max-width: 661px) {
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
         --pad-seccion: 3rem;
-        padding: 6rem var(--pad-seccion);
+        padding: 4rem var(--pad-seccion);
         box-sizing: border-box;
     }
 }
@@ -894,7 +899,7 @@
     /* Aquí estaba el desborde: el padding bajaba a 2rem pero --pad-seccion seguía en 3rem */
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto {
         --pad-seccion: 2rem;
-        padding: 5rem var(--pad-seccion);
+        padding: 3rem var(--pad-seccion);
         box-sizing: border-box;
     }
 
@@ -1074,7 +1079,7 @@
 
     section.catalogo, section.servicios, section.porqueNosotros, section.contacto .contenedor-contacto{
         --pad-seccion: 1.5rem;
-        padding: 4rem var(--pad-seccion);
+        padding: 3rem var(--pad-seccion);
         box-sizing: border-box;
     }
 
@@ -1082,7 +1087,7 @@
         display: flex;
         align-items: baseline;
         gap: 1rem;
-        padding: 1.7rem 0;
+        padding: 1.5rem 0;
         border-bottom: 1px solid rgb(255 255 255 / 0.1);
         color: #fff;
         text-decoration: none;
@@ -1104,7 +1109,7 @@
         display: flex;
         align-items: baseline;
         gap: 1rem;
-        padding: 2rem 0;
+        padding: 1.7rem 0;
         border-bottom: 1px solid rgb(255 255 255 / 0.1);
         color: #fff;
         text-decoration: none;

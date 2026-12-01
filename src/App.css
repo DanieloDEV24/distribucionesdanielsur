@@ -1,10 +1,19 @@
+/**
+ * Fuente de texto de la web (Familjen Grotesk, variable).
+ */
 @font-face {
   font-family: 'texto';
   src: url(./assets/fonts/FamiljenGrotesk-Variable.ttf);
 }
 
+/**
+ * section.home: hero principal con la imagen del almacén.
+ * height: 100vh como respaldo y 100svh (altura visible real) para iOS,
+ * donde 100vh cuenta la barra de Safari y se queda más alto que la pantalla.
+ */
 section.home {
-  height: 100vh;
+  height: 100vh;  /* respaldo para navegadores antiguos */
+  height: 100svh; /* altura visible real en móvil */
   width: 100%;
   background:
     linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
@@ -20,12 +29,18 @@ section.home {
   position: relative;
 }
 
+/**
+ * Título del hero. position + z-index propios para que
+ * las cards flotantes (z-index: 2) queden siempre por encima.
+ */
 section.home > h1 {
   font-size: 8rem;
   text-align: center;
   line-height: .7;
   text-transform: uppercase;
   width: 80%;
+  position: relative;
+  z-index: 1;
 }
 
 section.home > h1 span, section.servicios h3 span, section.porqueNosotros h3 span {
@@ -34,7 +49,7 @@ section.home > h1 span, section.servicios h3 span, section.porqueNosotros h3 spa
 
 section.home > p {
   text-align: center;
-  width: 80%
+  width: 80%;
 }
 
 section.home > p.parrafo-movil-home {
@@ -69,6 +84,9 @@ section.home > footer a.btn-presupuesto {
   background-color: #6F8CFF;
 }
 
+/**
+ * header.header-principal: cabecera fija, transparente al inicio.
+ */
 header.header-principal {
   width: 100%;
   position: fixed;
@@ -87,9 +105,9 @@ header.header-principal {
 /* Fondo oscuro al hacer scroll */
 header.header-principal.scrolled {
   background-color: rgba(10, 16, 20, 0.85);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  padding: 1rem 7rem; /* opcional: header más compacto */
+  -webkit-backdrop-filter: blur(12px); /* Safari */
+  backdrop-filter: blur(12px);         /* estándar, siempre el último */
+  padding: 1rem 7rem; /* header más compacto */
   box-sizing: border-box;
 }
 
@@ -127,14 +145,45 @@ header.header-principal nav.nav-principal a.contacto {
 
 /* ---------- Banda de marcas ---------- */
 
+/**
+ * .banda-marcas: ventana visible de la banda de logos.
+ * El difuminado de los bordes se hace con dos degradados superpuestos
+ * (::before / ::after) en vez de mask-image, porque Safari iOS pinta
+ * a trozos una capa animada que lleva máscara.
+ */
 .banda-marcas {
+  --fondo: #0e151c; /* IMPORTANTE: mismo color que el fondo (body) de tu web */
+  position: relative;
   overflow: hidden;
   width: 100%;
-  /* Difuminado en los bordes (opcional) */
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
+/* Bordes difuminados: del color de fondo a transparente */
+.banda-marcas::before,
+.banda-marcas::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10%;
+  z-index: 1;
+  pointer-events: none; /* no bloquea el hover ni el toque */
+}
+
+.banda-marcas::before {
+  left: 0;
+  background: linear-gradient(to right, var(--fondo), transparent);
+}
+
+.banda-marcas::after {
+  right: 0;
+  background: linear-gradient(to left, var(--fondo), transparent);
+}
+
+/**
+ * .banda-pista: tira de logos que se desplaza en bucle.
+ * Sin will-change: en iOS forzaba una capa enorme que se pintaba a medias.
+ */
 .banda-pista {
   --gap: 10rem;
   --copias: 3; /* debe coincidir con las copias del componente */
@@ -145,12 +194,13 @@ header.header-principal nav.nav-principal a.contacto {
   padding-right: var(--gap); /* el gap "que falta" tras el último logo */
   width: max-content;
   animation: girar 25s linear infinite;
-  will-change: transform;
 }
 
-/* Pausa al pasar el ratón por la banda */
-.banda-marcas:hover .banda-pista {
-  animation-play-state: paused;
+/* Pausa al pasar el ratón; solo con ratón (en iOS el hover se queda "pegado") */
+@media (hover: hover) {
+  .banda-marcas:hover .banda-pista {
+    animation-play-state: paused;
+  }
 }
 
 .banda-logo {
@@ -175,6 +225,13 @@ header.header-principal nav.nav-principal a.contacto {
 @keyframes girar {
   from { transform: translateX(0); }
   to   { transform: translateX(calc(-100% / var(--copias))); }
+}
+
+/* En móvil la tira es más corta: menos ancho de capa que pintar */
+@media (max-width: 768px) {
+  .banda-pista {
+    --gap: 4rem;
+  }
 }
 
 /* Respeta a quien prefiere menos movimiento */
@@ -261,24 +318,6 @@ section.catalogo ul.grid-bebidas {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-/**
- * Tarjetas de "Por qué nosotros": mismo cristal, mismo orden de prefijos.
- */
-ul.lista-porqueNosotros li {
-  background: rgba(255, 255, 255, 0.12);
-
-  -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
-  backdrop-filter: blur(16px) saturate(160%);         /* estándar, siempre el último */
-
-  /* Canto y sombra del vidrio */
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-  padding: 2rem;
-  width: 100%;
-  transition: all .3s ease-in-out;
 }
 
 .card-home h4, .card-home p {
@@ -437,10 +476,17 @@ section.porqueNosotros ul.lista-porqueNosotros li svg {
   color: #6F8CFF;
 }
 
+/**
+ * Tarjetas de "Por qué nosotros": cristal.
+ * Antes este bloque estaba duplicado y el segundo, con el estándar
+ * ANTES del -webkit-, sobrescribía al bueno y el minificador se
+ * comía backdrop-filter. Ahora hay una única definición.
+ */
 ul.lista-porqueNosotros li {
   background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(16px) saturate(160%);
+
   -webkit-backdrop-filter: blur(16px) saturate(160%); /* Safari */
+  backdrop-filter: blur(16px) saturate(160%);         /* estándar, siempre el último */
 
   /* Canto y sombra del vidrio */
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -448,7 +494,7 @@ ul.lista-porqueNosotros li {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   padding: 2rem;
   width: 100%;
-  transition: all .3s ease-in-out;
+  transition: transform .3s ease-in-out, border-color .3s ease-in-out; /* solo lo que se anima */
 }
 
 ul.lista-porqueNosotros li:hover {
@@ -464,13 +510,16 @@ ul.lista-porqueNosotros li h3 {
   line-height: .9;
 }
 
+/**
+ * Caja de contacto: cristal azulado.
+ */
 section.contacto .contenedor-contacto {
-background: linear-gradient(
-  135deg,
-  rgba(111, 140, 255, 0.55) 0%,
-  rgba(111, 140, 255, 0.28) 50%,
-  rgba(111, 140, 255, 0.12) 100%
-);
+  background: linear-gradient(
+    135deg,
+    rgba(111, 140, 255, 0.55) 0%,
+    rgba(111, 140, 255, 0.28) 50%,
+    rgba(111, 140, 255, 0.12) 100%
+  );
 
   /* Borde fino que simula el canto del cristal */
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -485,12 +534,12 @@ background: linear-gradient(
     0 8px 32px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
-    padding: 5rem;
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    box-sizing: border-box;
-    gap: 6rem;
+  padding: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  box-sizing: border-box;
+  gap: 6rem;
 }
 
 section.contacto .contenedor-contacto > div {
@@ -586,8 +635,7 @@ footer.footer-principal .contenido-principal-footer .contactos-footer a {
   text-decoration: none;
   color: #E8EEF0;
   font-size: 1.2rem;
-  transition: all .3 ease-in-out;
-  
+  transition: all .3s ease-in-out; /* antes ".3" sin unidad: transición inválida */
 }
 
 footer.footer-principal .contenido-principal-footer .contactos-footer a:hover {
@@ -614,7 +662,7 @@ section.home .btn-presupuesto:hover, section.contacto .contenedor-contacto > div
 
 section.contacto .contenedor-contacto > div.telf-whatsapp a.whatsapp-contacto:hover{
     transform: scale(1.05);
-    background-color: #54d1be; /* azul un poco más claro */
+    background-color: #54d1be; /* verde un poco más claro */
 }
 
 header .logo:hover, footer .logo:hover {
@@ -758,7 +806,7 @@ header.header-principal nav a.contacto:hover {
 
 /** Hover solo con ratón; en táctil queda el :active */
 @media (hover: hover) {
-.nav-movil .menu-link:not(.contacto):hover {
+  .nav-movil .menu-link:not(.contacto):hover {
     color: var(--acc);
     padding-left: 0.4rem; /* pequeño desplazamiento a la derecha */
   }

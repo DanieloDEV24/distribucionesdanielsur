@@ -154,21 +154,21 @@ export const Header = () => {
             </button>
 
             <nav className={`nav-movil ${active ? 'open' : ''}`}>
-                <a href="/" className="menu-link">
+                <a href="/" className="menu-link" onClick={() => setActive(false)}>
                     Inicio
                 </a>
-                <a href="/#catalogo" className="menu-link">
+                <a href="/#catalogo" className="menu-link" onClick={() => setActive(false)}>
                     Catálogo
                 </a>
-                <a href="/#servicios" className="menu-link">
+                <a href="/#servicios" className="menu-link" onClick={() => setActive(false)}>
                     Servicios
                 </a>
-                <a href="/#porqueNosotros" className="menu-link">
+                <a href="/#porqueNosotros" className="menu-link" onClick={() => setActive(false)}>
                     Porque nosotros
                 </a>
 
                 {/* Botón Contacto: mismo estilo base, con la clase extra "contacto" */}
-                <a href="/#contacto" className="menu-link contacto">
+                <a href="/#contacto" className="menu-link contacto" onClick={() => setActive(false)}>
                     Contacto
                 </a>
 
