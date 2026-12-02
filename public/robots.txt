@@ -1,0 +1,7 @@
+# Distribuciones DanielSur
+# https://distribucionesdanielsur.es
+
+User-agent: *
+Allow: /
+
+Sitemap: https://distribucionesdanielsur.es/sitemap.xml

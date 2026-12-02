@@ -1,0 +1,32 @@
+{
+  "name": "Distribuciones DanielSur",
+  "short_name": "DanielSur",
+  "description": "Distribuidor oficial de Cruzcampo, Heineken, Águila, Amstel, Coca-Cola y Fanta. Distribuidor de bebidas Humilladero, Comarca de Antequera, Málaga. Venta de bebidas para hostelería y particulares.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
